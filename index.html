@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b09">
+<title>SELF-MASTER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b09;color:white;
+ font-family:Arial,sans-serif;padding:22px;
+}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{color:#39ff72;font-size:25px;font-weight:900}
+.tag{color:#888;font-size:12px}
+h2{font-size:23px;margin-top:32px}
+.card{
+ background:#151c17;border:1px solid #26372b;
+ padding:19px;border-radius:17px;margin:15px 0;
+}
+.green{color:#39ff72}
+.progress{
+ background:#29332c;height:10px;border-radius:10px;
+ overflow:hidden;margin:15px 0;
+}
+#bar{background:#39ff72;height:100%;width:0%}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#151c17;padding:16px;border-radius:14px}
+.stat strong{font-size:27px;color:#39ff72}
+.task{
+ display:flex;align-items:center;gap:12px;
+ padding:14px 0;border-bottom:1px solid #28332b;
+}
+input[type=checkbox]{
+ width:20px;height:20px;accent-color:#39ff72;
+}
+button{
+ background:#39ff72;color:#071009;border:0;
+ padding:13px 18px;border-radius:10px;
+ font-weight:bold;cursor:pointer;
+}
+button:active{opacity:.7}
+.small{font-size:13px;color:#aaa}
+.timer{font-size:40px;color:#39ff72;font-weight:bold}
+footer{text-align:center;color:#777;font-size:12px;margin:35px 0}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">SELF-MASTER.</div>
+ <div class="tag">BUILD YOURSELF.</div>
+</header>
+
+<div class="card">
+ <p class="green">YOUR DAILY PROGRESS</p>
+ <h1 id="percent">0%</h1>
+ <div class="progress"><div id="bar"></div></div>
+ <div class="small" id="date"></div>
+</div>
+
+<div class="stats">
+ <div class="stat">
+  <strong id="streak">0 🔥</strong>
+  <p class="small">Daily streak</p>
+ </div>
+ <div class="stat">
+  <strong id="done">0/4</strong>
+  <p class="small">Goals completed</p>
+ </div>
+</div>
+
+<h2>Today's Missions 🎯</h2>
+<div class="card" id="tasks">
+ <label class="task"><input type="checkbox"> Complete your workout</label>
+ <label class="task"><input type="checkbox"> Focus on your studies</label>
+ <label class="task"><input type="checkbox"> Work towards your goal</label>
+ <label class="task"><input type="checkbox"> Complete daily reflection</label>
+</div>
+
+<h2>Focus Timer ⏱️</h2>
+<div class="card">
+ <div class="timer" id="timer">25:00</div>
+ <p class="small">Time to focus on your goals.</p>
+ <button onclick="startTimer()">START</button>
+ <button onclick="pauseTimer()">PAUSE</button>
+ <button onclick="resetTimer()">RESET</button>
+</div>
+
+<h2>Daily Motivation 💚</h2>
+<div class="card">
+ <h3 class="green">Discipline beats motivation.</h3>
+ <p class="small">Small steps every day create big results. Keep going!</p>
+</div>
+
+<footer>SELF-MASTER © 2026<br>BUILD DISCIPLINE. BUILD YOUR FUTURE.</footer>
+
+<script>
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+const today=new Date().toLocaleDateString('en-CA');
+let records=JSON.parse(localStorage.getItem('sm-records')||'{}');
+let current=records[today]||[false,false,false,false];
+
+boxes.forEach((box,i)=>{
+ box.checked=!!current[i];
+ box.addEventListener('change',()=>{
+  current[i]=box.checked;
+  records[today]=current;
+  localStorage.setItem('sm-records',JSON.stringify(records));
+  update();
+ });
+});
+
+function update(){
+ const count=current.filter(Boolean).length;
+ document.getElementById('done').textContent=count+'/4';
+ document.getElementById('percent').textContent=(count*25)+'%';
+ document.getElementById('bar').style.width=(count*25)+'%';
+
+ let streak=0;
+ let d=new Date();
+ if(records[today]?.every(Boolean)===false)d.setDate(d.getDate()-1);
+ while(true){
+  const key=d.toLocaleDateString('en-CA');
+  if(records[key]?.every(Boolean)){
+   streak++;
+   d.setDate(d.getDate()-1);
+  }else break;
+ }
+ document.getElementById('streak').textContent=streak+' 🔥';
+ document.getElementById('date').textContent=new Date().toDateString();
+}
+update();
+
+let seconds=1500, interval=null;
+function display(){
+ document.getElementById('timer').textContent=
+ String(Math.floor(seconds/60)).padStart(2,'0')+':'+
+ String(seconds%60).padStart(2,'0');
+}
+function startTimer(){
+ if(interval)return;
+ interval=setInterval(()=>{
+  if(seconds>0){seconds--;display();}
+  else{clearInterval(interval);interval=null;alert('Focus session completed!');}
+ },1000);
+}
+function pauseTimer(){clearInterval(interval);interval=null;}
+function resetTimer(){pauseTimer();seconds=1500;display();}
+</script>
+</body>
+</html>
