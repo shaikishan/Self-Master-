@@ -6,56 +6,206 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b09">
 <title>SELF-MASTER V3</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b09;color:#f4fff6;font-family:Arial,sans-serif;padding:18px 16px 90px}
-:root{--green:#39ff72;--card:#111914;--muted:#9aaba0}
-header{display:flex;justify-content:space-between;align-items:center;margin:10px 0 24px}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+:root{
+ --green:#39ff72;
+ --bg:#080b09;
+ --card:#111914;
+ --muted:#9aaba0;
+}
+body{
+ margin:0;
+ background:var(--bg);
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:18px 16px 90px;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:10px 0 24px;
+}
+.logo{font-size:23px;font-weight:900}
 .logo span{color:var(--green)}
-.version{font-size:11px;color:var(--green);border:1px solid #245a36;padding:6px 10px;border-radius:20px}
+.version{
+ color:var(--green);
+ border:1px solid #245a36;
+ padding:6px 10px;
+ border-radius:20px;
+ font-size:11px;
+}
 h2{font-size:19px;margin:24px 0 12px}
 p{color:var(--muted);line-height:1.5}
-.card{background:var(--card);border:1px solid #203027;border-radius:17px;padding:17px;margin:12px 0}
-.hero{background:linear-gradient(135deg,#102719,#111914 65%);border-color:#28653b}
-.hero h1{font-size:26px;margin:4px 0}
+.card{
+ background:var(--card);
+ border:1px solid #203027;
+ border-radius:17px;
+ padding:17px;
+ margin:12px 0;
+}
+.hero{
+ background:linear-gradient(135deg,#102719,#111914);
+ border-color:#28653b;
+}
+.hero h1{font-size:26px}
 .green{color:var(--green)}
 .small{font-size:12px;color:var(--muted)}
-.progress{height:9px;background:#26352b;border-radius:20px;overflow:hidden;margin:13px 0}
-.progress div{height:100%;background:var(--green);width:0%;transition:.3s}
-.statrow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#17221a;padding:14px;border-radius:13px}
-.stat strong{display:block;font-size:24px;color:var(--green);margin-bottom:5px}
-.task{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #263129}
+.progress{
+ height:9px;
+ background:#26352b;
+ border-radius:20px;
+ overflow:hidden;
+ margin:13px 0;
+}
+.progress div{
+ height:100%;
+ width:0%;
+ background:var(--green);
+ transition:.3s;
+}
+.statrow{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.stat{
+ background:#17221a;
+ padding:14px;
+ border-radius:13px;
+}
+.stat strong{
+ display:block;
+ font-size:24px;
+ color:var(--green);
+ margin-bottom:5px;
+}
+.task{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ padding:12px 0;
+ border-bottom:1px solid #263129;
+}
 .task:last-child{border:0}
-input[type=checkbox]{accent-color:var(--green);width:19px;height:19px}
+input[type=checkbox]{
+ accent-color:var(--green);
+ width:19px;
+ height:19px;
+}
 .task label{flex:1}
-.done{text-decoration:line-through;color:#829188}
-button{background:var(--green);color:#061009;border:0;padding:11px 15px;border-radius:10px;font-weight:bold;cursor:pointer}
-button.secondary{background:#1c2a20;color:var(--green);border:1px solid #315c3c}
-input[type=text]{background:#080f0a;border:1px solid #344b39;color:white;padding:12px;border-radius:10px;min-width:0;flex:1}
+.done{
+ text-decoration:line-through;
+ color:#829188;
+}
+button{
+ background:var(--green);
+ color:#061009;
+ border:0;
+ padding:11px 15px;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.secondary{
+ background:#1c2a20;
+ color:var(--green);
+ border:1px solid #315c3c;
+}
 .flex{display:flex;gap:8px;align-items:center}
-.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.badgecard{padding:13px;background:#17221a;border-radius:13px;border:1px solid #293a2d}
+input[type=text]{
+ background:#080f0a;
+ border:1px solid #344b39;
+ color:white;
+ padding:12px;
+ border-radius:10px;
+ min-width:0;
+ flex:1;
+}
+.badges{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.badgecard{
+ padding:13px;
+ background:#17221a;
+ border-radius:13px;
+ border:1px solid #293a2d;
+}
 .badgecard.locked{opacity:.4}
 .badgecard strong{display:block;margin:6px 0}
-.dayrow{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.day{background:#1b2920;border-radius:9px;padding:10px 2px;font-size:11px}
-.day.active{background:#1c6634;color:white}
-.barrow{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:12px}
+.dayrow{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:5px;
+ text-align:center;
+}
+.day{
+ background:#1b2920;
+ border-radius:9px;
+ padding:10px 2px;
+ font-size:11px;
+}
+.day.active{
+ background:#1c6634;
+ color:white;
+}
+.barrow{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ margin:12px 0;
+ font-size:12px;
+}
 .barrow span{width:35px;color:var(--muted)}
-.bar{height:9px;background:#27342b;flex:1;border-radius:10px;overflow:hidden}
+.bar{
+ height:9px;
+ background:#27342b;
+ flex:1;
+ border-radius:10px;
+ overflow:hidden;
+}
 .bar div{height:100%;background:var(--green)}
 .timer{text-align:center;padding:20px}
-#clock{font-size:48px;font-weight:bold;color:var(--green);margin:15px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#101812;border-top:1px solid #28382c;display:flex;justify-content:space-around;padding:11px 4px;z-index:5}
-nav button{background:transparent;color:#9aaba0;padding:8px;font-size:12px}
+#clock{
+ font-size:48px;
+ font-weight:bold;
+ color:var(--green);
+ margin:15px;
+}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:#101812;
+ border-top:1px solid #28382c;
+ display:flex;
+ justify-content:space-around;
+ padding:11px 4px;
+ z-index:5;
+}
+nav button{
+ background:transparent;
+ color:#9aaba0;
+ padding:8px;
+ font-size:12px;
+}
 nav button.active{color:var(--green)}
 .page{display:none}
 .page.active{display:block}
-footer{text-align:center;color:#627268;font-size:11px;margin-top:25px}
+footer{
+ text-align:center;
+ color:#627268;
+ font-size:11px;
+ margin-top:25px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -63,29 +213,48 @@ footer{text-align:center;color:#627268;font-size:11px;margin-top:25px}
  <div class="version">VERSION 3.0</div>
 </header>
 
+<!-- HOME PAGE -->
 <section id="home" class="page active">
+
  <div class="card hero">
   <div class="small">YOUR DAILY JOURNEY</div>
   <h1>Build a better <span class="green">you.</span></h1>
   <p>Small actions. Strong discipline. Big progress.</p>
+
   <div class="flex" style="justify-content:space-between">
    <span class="small">Today's progress</span>
    <strong class="green" id="percent">0%</strong>
   </div>
-  <div class="progress"><div id="progressFill"></div></div>
-  <div class="small" id="progressText">0 of 4 missions completed</div>
+
+  <div class="progress">
+   <div id="progressFill"></div>
+  </div>
+
+  <div class="small" id="progressText">
+   0 of 4 missions completed
+  </div>
  </div>
 
  <div class="statrow">
-  <div class="stat"><strong id="streak">0</strong><span class="small">Day streak 🔥</span></div>
-  <div class="stat"><strong id="total">0</strong><span class="small">Missions completed</span></div>
+  <div class="stat">
+   <strong id="streak">0</strong>
+   <span class="small">Day streak 🔥</span>
+  </div>
+  <div class="stat">
+   <strong id="total">0</strong>
+   <span class="small">Missions completed</span>
+  </div>
  </div>
 
  <h2>Today's missions</h2>
- <div class="card" id="missions"></div>
+ <div class="card" id="missions">
+  <p>Loading missions...</p>
+ </div>
 
  <h2>Fitness tracker</h2>
- <div class="card" id="fitness"></div>
+ <div class="card" id="fitness">
+  <p>Loading fitness tracker...</p>
+ </div>
 
  <h2>Focus timer</h2>
  <div class="card timer">
@@ -95,11 +264,15 @@ footer{text-align:center;color:#627268;font-size:11px;margin-top:25px}
   <button class="secondary" id="reset">Reset</button>
   <p class="small">Take a short break after your focus session.</p>
  </div>
+
 </section>
 
+<!-- GOALS PAGE -->
 <section id="goals" class="page">
+
  <h2>Personal goals 🎯</h2>
  <p>Write down what you want to achieve.</p>
+
  <div class="card">
   <div class="flex">
    <input id="goalInput" type="text" placeholder="Enter a new goal">
@@ -107,26 +280,40 @@ footer{text-align:center;color:#627268;font-size:11px;margin-top:25px}
   </div>
   <div id="goalList"></div>
  </div>
+
  <h2>Daily reminder</h2>
  <div class="card">
   <p class="green">Your future is built by what you do today.</p>
   <p>Stay consistent. Keep learning. Keep improving.</p>
  </div>
+
 </section>
 
+<!-- PROGRESS PAGE -->
 <section id="progress" class="page">
+
  <h2>Your progress 📊</h2>
+
  <div class="statrow">
-  <div class="stat"><strong id="weekTotal">0</strong><span class="small">Missions this week</span></div>
-  <div class="stat"><strong id="weekAverage">0%</strong><span class="small">Weekly completion</span></div>
+  <div class="stat">
+   <strong id="weekTotal">0</strong>
+   <span class="small">Missions this week</span>
+  </div>
+  <div class="stat">
+   <strong id="weekAverage">0%</strong>
+   <span class="small">Weekly completion</span>
+  </div>
  </div>
+
  <h2>Last 7 days</h2>
  <div class="card">
   <div class="dayrow" id="calendar"></div>
   <div id="weeklyBars"></div>
  </div>
+
  <h2>Achievements 🏆</h2>
  <div class="badges" id="badges"></div>
+
 </section>
 
 <nav>
@@ -134,154 +321,352 @@ footer{text-align:center;color:#627268;font-size:11px;margin-top:25px}
  <button data-page="goals">◎<br>Goals</button>
  <button data-page="progress">▥<br>Progress</button>
 </nav>
-<footer>SELF-MASTER V3 • Keep moving forward.</footer>
+
+<footer>
+ SELF-MASTER V3 • Keep moving forward.
+</footer>
 
 <script>
 const KEY="sm-v3-records";
 const GOALS="sm-v3-goals";
-const oldRecords=JSON.parse(localStorage.getItem("sm-v2-records")||"{}");
-let records=JSON.parse(localStorage.getItem(KEY)||"null")||oldRecords;
-let goals=JSON.parse(localStorage.getItem(GOALS)||"[]");
-const tasks=["Complete a workout","Study and learn","Work on a personal goal","Daily reflection"];
-const exercises=["Walking","Push-ups","Squats","Stretching","Rest / recovery"];
+
+const oldRecords=JSON.parse(
+ localStorage.getItem("sm-v2-records")||"{}"
+);
+
+let records=JSON.parse(
+ localStorage.getItem(KEY)||"null"
+)||oldRecords;
+
+let goals=JSON.parse(
+ localStorage.getItem(GOALS)||"[]"
+);
+
+const tasks=[
+ "Complete a workout",
+ "Study and learn",
+ "Work on a personal goal",
+ "Daily reflection"
+];
+
+const exercises=[
+ "Walking",
+ "Push-ups",
+ "Squats",
+ "Stretching",
+ "Rest / recovery"
+];
+
 const todayKey=()=>new Date().toLocaleDateString("en-CA");
 let today=todayKey();
-function fresh(){return {missions:[false,false,false,false],fitness:[false,false,false,false,false]};}
-function current(){if(!records[today])records[today]=fresh();return records[today];}
-function save(){localStorage.setItem(KEY,JSON.stringify(records));render();}
-function allDone(r){return r&&r.missions.every(Boolean);}
-function count(r){return r?r.missions.filter(Boolean).length:0;}
+
+function fresh(){
+ return {
+  missions:[false,false,false,false],
+  fitness:[false,false,false,false,false]
+ };
+}
+
+function current(){
+ if(!records[today])records[today]=fresh();
+
+ // Ensure records have the expected structure.
+ if(!Array.isArray(records[today].missions)){
+  records[today].missions=[false,false,false,false];
+ }
+ if(!Array.isArray(records[today].fitness)){
+  records[today].fitness=[false,false,false,false,false];
+ }
+
+ return records[today];
+}
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(records));
+ render();
+}
+
+function allDone(r){
+ return r&&Array.isArray(r.missions)&&r.missions.every(Boolean);
+}
+
+function count(r){
+ return r&&Array.isArray(r.missions)
+  ?r.missions.filter(Boolean).length:0;
+}
 
 function render(){
- let r=current(),n=count(r),pct=n*25;
+
+ const r=current();
+ const n=count(r);
+ const pct=n*25;
+
+ // DAILY PROGRESS
  document.getElementById("percent").textContent=pct+"%";
  document.getElementById("progressFill").style.width=pct+"%";
- document.getElementById("progressText").textContent=n+" of 4 missions completed";
- document.getElementById("missions").innerHTML=tasks.map((t,i)=>
- `<div class="task"><input type="checkbox" data-task="${i}" ${r.missions[i]?"checked":""}><label class="${r.missions[i]?"done":""}">${t}</label></div>`).join("");
- document.querySelectorAll("[data-task]").forEach(el=>el.onchange=()=>{
-  current().missions[+el.dataset.task]=el.checked;save();
- });
- function render(){
- let r=current(),n=count(r),pct=n*25;
+ document.getElementById("progressText").textContent=
+  n+" of 4 missions completed";
 
- document.getElementById("percent").textContent=pct+"%";
- document.getElementById("progressFill").style.width=pct+"%";
- document.getElementById("progressText").textContent=n+" of 4 missions completed";
+ // TODAY'S MISSIONS
+ document.getElementById("missions").innerHTML=tasks.map((t,i)=>`
+  <div class="task">
+   <input type="checkbox" data-task="${i}"
+    ${r.missions[i]?"checked":""}>
+   <label class="${r.missions[i]?"done":""}">${t}</label>
+  </div>
+ `).join("");
 
- document.getElementById("missions").innerHTML=tasks.map((t,i)=>
- `<div class="task">
- <input type="checkbox" data-task="${i}" ${r.missions[i]?"checked":""}>
- <label class="${r.missions[i]?"done":""}">${t}</label>
- </div>`).join("");
-
- document.querySelectorAll("[data-task]").forEach(el=>el.onchange=()=>{
-  current().missions[+el.dataset.task]=el.checked;
-  save();
+ document.querySelectorAll("[data-task]").forEach(el=>{
+  el.onchange=()=>{
+   current().missions[Number(el.dataset.task)]=el.checked;
+   save();
+  };
  });
 
- document.getElementById("fitness").innerHTML=exercises.map((t,i)=>
- `<div class="task">
- <input type="checkbox" data-fit="${i}" ${r.fitness[i]?"checked":""}>
- <label>${t}</label>
- </div>`).join("");
+ // FITNESS TRACKER
+ document.getElementById("fitness").innerHTML=exercises.map((t,i)=>`
+  <div class="task">
+   <input type="checkbox" data-fit="${i}"
+    ${r.fitness[i]?"checked":""}>
+   <label>${t}</label>
+  </div>
+ `).join("");
 
- document.querySelectorAll("[data-fit]").forEach(el=>el.onchange=()=>{
-  current().fitness[+el.dataset.fit]=el.checked;
-  save();
+ document.querySelectorAll("[data-fit]").forEach(el=>{
+  el.onchange=()=>{
+   current().fitness[Number(el.dataset.fit)]=el.checked;
+   save();
+  };
  });
 
- let total=Object.values(records).reduce((a,b)=>a+count(b),0);
+ // TOTAL MISSIONS
+ const total=Object.values(records).reduce(
+  (a,b)=>a+count(b),0
+ );
+
  document.getElementById("total").textContent=total;
  document.getElementById("streak").textContent=streak();
 
  renderGoals();
  renderReports();
 }
- `<div class="task"><input type="checkbox" data-fit="${i}" ${r.fitness[i]?"checked":""}><label>${t}</label></div>`).join("");
- document.querySelectorAll("[data-fit]").forEach(el=>el.onchange=()=>{
-  current().fitness[+el.dataset.fit]=el.checked;save();
- });
- let total=Object.values(records).reduce((a,b)=>a+count(b),0);
- document.getElementById("total").textContent=total;
- document.getElementById("streak").textContent=streak();
- renderGoals();renderReports();
-}
+
 function streak(){
- let d=new Date(),s=0;
+ let d=new Date();
+ let s=0;
+
  while(true){
   let k=d.toLocaleDateString("en-CA");
+
   if(!allDone(records[k]))break;
-  s++;d.setDate(d.getDate()-1);
+
+  s++;
+  d.setDate(d.getDate()-1);
  }
+
  return s;
 }
+
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+// PERSONAL GOALS
 function renderGoals(){
- document.getElementById("goalList").innerHTML=goals.length?goals.map((g,i)=>
- `<div class="task"><input type="checkbox" data-goal="${i}" ${g.done?"checked":""}><label class="${g.done?"done":""}">${escapeHTML(g.text)}</label><button class="secondary" data-delete="${i}">×</button></div>`).join(""):"<p class='small'>No goals yet. Add your first goal above.</p>";
- document.querySelectorAll("[data-goal]").forEach(el=>el.onchange=()=>{
-  goals[+el.dataset.goal].done=el.checked;localStorage.setItem(GOALS,JSON.stringify(goals));renderGoals();
+
+ document.getElementById("goalList").innerHTML=
+ goals.length?goals.map((g,i)=>`
+  <div class="task">
+   <input type="checkbox" data-goal="${i}"
+    ${g.done?"checked":""}>
+   <label class="${g.done?"done":""}">
+    ${escapeHTML(g.text)}
+   </label>
+   <button class="secondary" data-delete="${i}">×</button>
+  </div>
+ `).join(""):"<p class='small'>No goals yet. Add your first goal above.</p>";
+
+ document.querySelectorAll("[data-goal]").forEach(el=>{
+  el.onchange=()=>{
+   goals[Number(el.dataset.goal)].done=el.checked;
+   localStorage.setItem(GOALS,JSON.stringify(goals));
+   renderGoals();
+  };
  });
- document.querySelectorAll("[data-delete]").forEach(el=>el.onclick=()=>{
-  goals.splice(+el.dataset.delete,1);localStorage.setItem(GOALS,JSON.stringify(goals));renderGoals();
+
+ document.querySelectorAll("[data-delete]").forEach(el=>{
+  el.onclick=()=>{
+   goals.splice(Number(el.dataset.delete),1);
+   localStorage.setItem(GOALS,JSON.stringify(goals));
+   renderGoals();
+  };
  });
 }
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
 document.getElementById("addGoal").onclick=()=>{
- let input=document.getElementById("goalInput"),v=input.value.trim();
- if(!v)return;goals.push({text:v,done:false});
- localStorage.setItem(GOALS,JSON.stringify(goals));input.value="";renderGoals();
+ const input=document.getElementById("goalInput");
+ const v=input.value.trim();
+
+ if(!v)return;
+
+ goals.push({text:v,done:false});
+ localStorage.setItem(GOALS,JSON.stringify(goals));
+
+ input.value="";
+ renderGoals();
 };
+
+// WEEKLY REPORTS AND ACHIEVEMENTS
 function renderReports(){
- let d=new Date(),days=[],sum=0,completed=0,cal="";
+
+ let d=new Date();
+ let days=[];
+ let sum=0;
+ let cal="";
+
  for(let i=6;i>=0;i--){
-  let x=new Date();x.setDate(d.getDate()-i);
-  let k=x.toLocaleDateString("en-CA"),r=records[k],n=count(r);
-  days.push({label:x.toLocaleDateString("en",{weekday:"short"}),n});
-  sum+=n;completed+=4;
-  cal+=`<div class="day ${allDone(r)?"active":""}">${x.toLocaleDateString("en",{weekday:"short"})}<br>${n}/4</div>`;
+
+  let x=new Date();
+  x.setDate(d.getDate()-i);
+
+  let k=x.toLocaleDateString("en-CA");
+  let r=records[k];
+  let n=count(r);
+
+  days.push({
+   label:x.toLocaleDateString("en",{weekday:"short"}),
+   n
+  });
+
+  sum+=n;
+
+  cal+=`
+   <div class="day ${allDone(r)?"active":""}">
+    ${x.toLocaleDateString("en",{weekday:"short"})}<br>${n}/4
+   </div>
+  `;
  }
+
  document.getElementById("calendar").innerHTML=cal;
  document.getElementById("weekTotal").textContent=sum;
- document.getElementById("weekAverage").textContent=Math.round(sum/28*100)+"%";
- document.getElementById("weeklyBars").innerHTML=days.map(x=>
- `<div class="barrow"><span>${x.label}</span><div class="bar"><div style="width:${x.n*25}%"></div></div><b>${x.n}/4</b></div>`).join("");
- let total=Object.values(records).reduce((a,b)=>a+count(b),0),s=streak();
+ document.getElementById("weekAverage").textContent=
+  Math.round(sum/28*100)+"%";
+
+ document.getElementById("weeklyBars").innerHTML=
+ days.map(x=>`
+  <div class="barrow">
+   <span>${x.label}</span>
+   <div class="bar">
+    <div style="width:${x.n*25}%"></div>
+   </div>
+   <b>${x.n}/4</b>
+  </div>
+ `).join("");
+
+ let total=Object.values(records).reduce(
+  (a,b)=>a+count(b),0
+ );
+
+ let s=streak();
+
  let items=[
- ["🌱","First Step",total>=1],
- ["⭐","10 Missions",total>=10],
- ["🏆","25 Missions",total>=25],
- ["🔥","3-Day Streak",s>=3],
- ["💎","7-Day Streak",s>=7],
- ["🚀","50 Missions",total>=50]
+  ["🌱","First Step",total>=1],
+  ["⭐","10 Missions",total>=10],
+  ["🏆","25 Missions",total>=25],
+  ["🔥","3-Day Streak",s>=3],
+  ["💎","7-Day Streak",s>=7],
+  ["🚀","50 Missions",total>=50]
  ];
- document.getElementById("badges").innerHTML=items.map(x=>
- `<div class="badgecard ${x[2]?"":"locked"}">${x[0]}<strong>${x[1]}</strong><span class="small">${x[2]?"Unlocked!":"Keep going to unlock"}</span></div>`).join("");
+
+ document.getElementById("badges").innerHTML=
+ items.map(x=>`
+  <div class="badgecard ${x[2]?"":"locked"}">
+   ${x[0]}
+   <strong>${x[1]}</strong>
+   <span class="small">
+    ${x[2]?"Unlocked!":"Keep going to unlock"}
+   </span>
+  </div>
+ `).join("");
 }
 
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");document.getElementById(b.dataset.page).classList.add("active");
- if(b.dataset.page==="progress")renderReports();
+// NAVIGATION
+document.querySelectorAll("nav button").forEach(b=>{
+ b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>
+   x.classList.remove("active")
+  );
+
+  document.querySelectorAll(".page").forEach(x=>
+   x.classList.remove("active")
+  );
+
+  b.classList.add("active");
+
+  document.getElementById(b.dataset.page)
+   .classList.add("active");
+
+  if(b.dataset.page==="progress")renderReports();
+ };
 });
 
-let remaining=1500,interval=null;
-function showClock(){document.getElementById("clock").textContent=
- String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");}
+// FOCUS TIMER
+let remaining=1500;
+let interval=null;
+
+function showClock(){
+ document.getElementById("clock").textContent=
+  String(Math.floor(remaining/60)).padStart(2,"0")
+  +":"+
+  String(remaining%60).padStart(2,"0");
+}
+
 document.getElementById("start").onclick=()=>{
- if(interval){clearInterval(interval);interval=null;document.getElementById("start").textContent="Resume";return;}
+
+ if(interval){
+  clearInterval(interval);
+  interval=null;
+  document.getElementById("start").textContent="Resume";
+  return;
+ }
+
  document.getElementById("start").textContent="Pause";
+
  interval=setInterval(()=>{
-  remaining--;showClock();
-  if(remaining<=0){clearInterval(interval);interval=null;document.getElementById("start").textContent="Start";alert("Focus session complete! Take a short break.");}
+
+  remaining--;
+  showClock();
+
+  if(remaining<=0){
+   clearInterval(interval);
+   interval=null;
+
+   document.getElementById("start").textContent="Start";
+
+   alert("Focus session complete! Take a short break.");
+  }
+
  },1000);
 };
+
 document.getElementById("reset").onclick=()=>{
- clearInterval(interval);interval=null;remaining=1500;showClock();document.getElementById("start").textContent="Start";
+ clearInterval(interval);
+ interval=null;
+ remaining=1500;
+ showClock();
+ document.getElementById("start").textContent="Start";
 };
+
+// START APP
 showClock();
 render();
+
 </script>
 </body>
 </html>
