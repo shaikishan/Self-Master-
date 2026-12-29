@@ -1,0 +1,18 @@
+{
+  "name": "SELF-MASTER",
+  "short_name": "SELF-MASTER",
+  "description": "Plan. Focus. Improve.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080b09",
+  "theme_color": "#080b09",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
