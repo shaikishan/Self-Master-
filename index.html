@@ -3,152 +3,232 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b09">
-<title>SELF-MASTER</title>
+<title>SELF-MASTER V2</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080b09;color:white;
- font-family:Arial,sans-serif;padding:22px;
-}
+body{margin:0;padding:20px;background:#080b09;color:#fff;font-family:Arial,sans-serif}
 header{display:flex;justify-content:space-between;align-items:center}
-.logo{color:#39ff72;font-size:25px;font-weight:900}
-.tag{color:#888;font-size:12px}
-h2{font-size:23px;margin-top:32px}
-.card{
- background:#151c17;border:1px solid #26372b;
- padding:19px;border-radius:17px;margin:15px 0;
-}
+.logo{font-size:25px;font-weight:900;color:#39ff72}
+.tag{font-size:11px;color:#aaa}
+h2{font-size:21px;margin-top:30px}
+.card{background:#151c17;border:1px solid #293b2e;padding:17px;border-radius:16px;margin:13px 0}
 .green{color:#39ff72}
-.progress{
- background:#29332c;height:10px;border-radius:10px;
- overflow:hidden;margin:15px 0;
-}
-#bar{background:#39ff72;height:100%;width:0%}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#151c17;padding:16px;border-radius:14px}
-.stat strong{font-size:27px;color:#39ff72}
-.task{
- display:flex;align-items:center;gap:12px;
- padding:14px 0;border-bottom:1px solid #28332b;
-}
-input[type=checkbox]{
- width:20px;height:20px;accent-color:#39ff72;
-}
-button{
- background:#39ff72;color:#071009;border:0;
- padding:13px 18px;border-radius:10px;
- font-weight:bold;cursor:pointer;
-}
-button:active{opacity:.7}
-.small{font-size:13px;color:#aaa}
-.timer{font-size:40px;color:#39ff72;font-weight:bold}
-footer{text-align:center;color:#777;font-size:12px;margin:35px 0}
+.muted{color:#aaa;font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#151c17;padding:15px;border-radius:13px}
+.stat strong{font-size:25px;color:#39ff72}
+.progress{height:9px;background:#29332c;border-radius:10px;overflow:hidden;margin:12px 0}
+#bar{height:100%;background:#39ff72;width:0}
+.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #29332c}
+input[type=checkbox]{width:19px;height:19px;accent-color:#39ff72}
+button{background:#39ff72;color:#071009;border:0;padding:11px 15px;border-radius:9px;font-weight:bold;margin:4px 2px}
+input[type=text],input[type=number]{background:#080b09;color:white;border:1px solid #405344;padding:12px;border-radius:8px;width:100%;margin:7px 0}
+.timer{font-size:39px;font-weight:bold;color:#39ff72}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.day{background:#26332a;padding:10px 2px;border-radius:8px;font-size:12px}
+.day.done{background:#39ff72;color:#071009;font-weight:bold}
+.barrow{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:12px}
+.weekbar{height:10px;background:#26332a;border-radius:8px;flex:1;overflow:hidden}
+.weekbar span{display:block;height:100%;background:#39ff72}
+footer{text-align:center;color:#777;font-size:12px;margin:30px 0}
 </style>
 </head>
 <body>
 
 <header>
  <div class="logo">SELF-MASTER.</div>
- <div class="tag">BUILD YOURSELF.</div>
+ <div class="tag">V2 • DISCIPLINE EDITION</div>
 </header>
 
 <div class="card">
  <p class="green">YOUR DAILY PROGRESS</p>
  <h1 id="percent">0%</h1>
  <div class="progress"><div id="bar"></div></div>
- <div class="small" id="date"></div>
+ <div class="muted" id="date"></div>
 </div>
 
 <div class="stats">
- <div class="stat">
-  <strong id="streak">0 🔥</strong>
-  <p class="small">Daily streak</p>
- </div>
- <div class="stat">
-  <strong id="done">0/4</strong>
-  <p class="small">Goals completed</p>
- </div>
+ <div class="stat"><strong id="streak">0 🔥</strong><p class="muted">Day streak</p></div>
+ <div class="stat"><strong id="done">0/4</strong><p class="muted">Daily goals</p></div>
 </div>
 
-<h2>Today's Missions 🎯</h2>
-<div class="card" id="tasks">
- <label class="task"><input type="checkbox"> Complete your workout</label>
- <label class="task"><input type="checkbox"> Focus on your studies</label>
- <label class="task"><input type="checkbox"> Work towards your goal</label>
- <label class="task"><input type="checkbox"> Complete daily reflection</label>
+<h2>🎯 Daily Missions</h2>
+<div class="card" id="missions">
+ <label class="task"><input type="checkbox"> Complete a workout</label>
+ <label class="task"><input type="checkbox"> Focus on studies</label>
+ <label class="task"><input type="checkbox"> Work towards my goal</label>
+ <label class="task"><input type="checkbox"> Daily reflection</label>
 </div>
 
-<h2>Focus Timer ⏱️</h2>
+<h2>💪 Fitness Tracker</h2>
+<div class="card">
+ <p class="muted">Record your completed activities.</p>
+ <label class="task"><input type="checkbox" class="exercise"> Walking</label>
+ <label class="task"><input type="checkbox" class="exercise"> Push-ups</label>
+ <label class="task"><input type="checkbox" class="exercise"> Squats</label>
+ <label class="task"><input type="checkbox" class="exercise"> Stretching</label>
+ <label class="task"><input type="checkbox" class="exercise"> Rest and recovery</label>
+ <p class="green" id="exerciseCount">0 activities completed</p>
+</div>
+
+<h2>✍️ My Personal Goals</h2>
+<div class="card">
+ <input type="text" id="goalInput" placeholder="Write your personal goal">
+ <button onclick="addGoal()">ADD GOAL +</button>
+ <div id="goalList"></div>
+</div>
+
+<h2>🔥 Streak Calendar</h2>
+<div class="card">
+ <div class="days" id="calendar"></div>
+ <p class="muted">A green day means all four daily missions were completed.</p>
+</div>
+
+<h2>📊 Weekly Progress</h2>
+<div class="card" id="weekly"></div>
+
+<h2>⏱️ Focus Timer</h2>
 <div class="card">
  <div class="timer" id="timer">25:00</div>
- <p class="small">Time to focus on your goals.</p>
+ <p class="muted">Take a break after your focus session.</p>
  <button onclick="startTimer()">START</button>
  <button onclick="pauseTimer()">PAUSE</button>
  <button onclick="resetTimer()">RESET</button>
 </div>
 
-<h2>Daily Motivation 💚</h2>
+<h2>💚 Daily Motivation</h2>
 <div class="card">
  <h3 class="green">Discipline beats motivation.</h3>
- <p class="small">Small steps every day create big results. Keep going!</p>
+ <p class="muted">Keep showing up. Small steps matter.</p>
 </div>
 
-<footer>SELF-MASTER © 2026<br>BUILD DISCIPLINE. BUILD YOUR FUTURE.</footer>
+<footer>SELF-MASTER V2<br>BUILD DISCIPLINE. BUILD YOUR FUTURE.</footer>
 
 <script>
-const boxes=[...document.querySelectorAll('input[type=checkbox]')];
-const today=new Date().toLocaleDateString('en-CA');
-let records=JSON.parse(localStorage.getItem('sm-records')||'{}');
-let current=records[today]||[false,false,false,false];
+const $=id=>document.getElementById(id);
+const dateKey=d=>{
+ return d.getFullYear()+'-'+
+ String(d.getMonth()+1).padStart(2,'0')+'-'+
+ String(d.getDate()).padStart(2,'0');
+};
+const today=dateKey(new Date());
+let records=JSON.parse(localStorage.getItem('sm-v2-records')||'{}');
+let goals=JSON.parse(localStorage.getItem('sm-v2-goals')||'[]');
 
+function save(){localStorage.setItem('sm-v2-records',JSON.stringify(records))}
+function allDone(key){return records[key]?.missions?.length===4&&records[key].missions.every(Boolean)}
+
+let current=records[today]||{missions:[false,false,false,false],exercises:[]};
+records[today]=current;
+
+const boxes=[...document.querySelectorAll('#missions input')];
 boxes.forEach((box,i)=>{
- box.checked=!!current[i];
- box.addEventListener('change',()=>{
-  current[i]=box.checked;
-  records[today]=current;
-  localStorage.setItem('sm-records',JSON.stringify(records));
-  update();
- });
+ box.checked=!!current.missions[i];
+ box.onchange=()=>{
+  current.missions[i]=box.checked;
+  save();update();
+ };
+});
+
+const exercises=[...document.querySelectorAll('.exercise')];
+exercises.forEach(box=>{
+ box.checked=current.exercises.includes(box.parentElement.textContent.trim());
+ box.onchange=()=>{
+  current.exercises=exercises.filter(x=>x.checked).map(x=>x.parentElement.textContent.trim());
+  save();update();
+ };
 });
 
 function update(){
- const count=current.filter(Boolean).length;
- document.getElementById('done').textContent=count+'/4';
- document.getElementById('percent').textContent=(count*25)+'%';
- document.getElementById('bar').style.width=(count*25)+'%';
+ let count=current.missions.filter(Boolean).length;
+ $('done').textContent=count+'/4';
+ $('percent').textContent=(count*25)+'%';
+ $('bar').style.width=(count*25)+'%';
+ $('date').textContent=new Date().toDateString();
+ $('exerciseCount').textContent=current.exercises.length+' activities completed';
 
- let streak=0;
- let d=new Date();
- if(records[today]?.every(Boolean)===false)d.setDate(d.getDate()-1);
- while(true){
-  const key=d.toLocaleDateString('en-CA');
-  if(records[key]?.every(Boolean)){
-   streak++;
-   d.setDate(d.getDate()-1);
-  }else break;
+ let streak=0,d=new Date();
+ if(!allDone(dateKey(d)))d.setDate(d.getDate()-1);
+ while(allDone(dateKey(d))){
+  streak++;d.setDate(d.getDate()-1);
  }
- document.getElementById('streak').textContent=streak+' 🔥';
- document.getElementById('date').textContent=new Date().toDateString();
+ $('streak').textContent=streak+' 🔥';
+ renderCalendar();
+ renderWeekly();
 }
-update();
 
-let seconds=1500, interval=null;
+function renderCalendar(){
+ const box=$('calendar');box.innerHTML='';
+ const names=['S','M','T','W','T','F','S'];
+ const start=new Date();start.setDate(start.getDate()-6);
+ for(let i=0;i<7;i++){
+  let d=new Date(start);d.setDate(start.getDate()+i);
+  let key=dateKey(d);
+  let el=document.createElement('div');
+  el.className='day'+(allDone(key)?' done':'');
+  el.innerHTML=names[d.getDay()]+'<br>'+d.getDate();
+  box.appendChild(el);
+ }
+}
+
+function renderWeekly(){
+ let total=0;
+ let html='';
+ for(let i=6;i>=0;i--){
+  let d=new Date();d.setDate(d.getDate()-i);
+  let key=dateKey(d);
+  let n=records[key]?.missions?.filter(Boolean).length||0;
+  total+=n;
+  html+='<div class="barrow"><span>'+d.toLocaleDateString('en',{weekday:'short'})+'</span><div class="weekbar"><span style="width:'+(n*25)+'%"></span></div><span>'+n+'/4</span></div>';
+ }
+ $('weekly').innerHTML=html+'<p class="green">This week: '+total+'/28 missions completed</p>';
+}
+
+function addGoal(){
+ let input=$('goalInput');
+ let value=input.value.trim();
+ if(!value)return;
+ goals.push({text:value,done:false});
+ localStorage.setItem('sm-v2-goals',JSON.stringify(goals));
+ input.value='';renderGoals();
+}
+
+function renderGoals(){
+ $('goalList').innerHTML='';
+ goals.forEach((g,i)=>{
+  let label=document.createElement('label');
+  label.className='task';
+  let cb=document.createElement('input');
+  cb.type='checkbox';cb.checked=g.done;
+  cb.onchange=()=>{
+   goals[i].done=cb.checked;
+   localStorage.setItem('sm-v2-goals',JSON.stringify(goals));
+  };
+  let span=document.createElement('span');
+  span.textContent=g.text;
+  label.append(cb,span);
+  $('goalList').appendChild(label);
+ });
+}
+renderGoals();
+
+let seconds=1500,interval=null;
 function display(){
- document.getElementById('timer').textContent=
- String(Math.floor(seconds/60)).padStart(2,'0')+':'+
- String(seconds%60).padStart(2,'0');
+ $('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
 }
 function startTimer(){
  if(interval)return;
  interval=setInterval(()=>{
-  if(seconds>0){seconds--;display();}
-  else{clearInterval(interval);interval=null;alert('Focus session completed!');}
+  if(seconds>0){seconds--;display()}
+  else{pauseTimer();alert('Focus session complete! Take a short break.')}
  },1000);
 }
-function pauseTimer(){clearInterval(interval);interval=null;}
-function resetTimer(){pauseTimer();seconds=1500;display();}
+function pauseTimer(){clearInterval(interval);interval=null}
+function resetTimer(){pauseTimer();seconds=1500;display()}
+
+update();display();
 </script>
 </body>
 </html>
