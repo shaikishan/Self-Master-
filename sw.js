@@ -1,11 +1,13 @@
-const CACHE_NAME = "self-master-v4";
+const CACHE_NAME = "self-master-v5";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon.png"
+  "./icon-new.png"
 ];
+
 
 self.addEventListener("install", event => {
   event.waitUntil(
