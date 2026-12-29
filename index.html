@@ -162,7 +162,42 @@ function render(){
  document.querySelectorAll("[data-task]").forEach(el=>el.onchange=()=>{
   current().missions[+el.dataset.task]=el.checked;save();
  });
+ function render(){
+ let r=current(),n=count(r),pct=n*25;
+
+ document.getElementById("percent").textContent=pct+"%";
+ document.getElementById("progressFill").style.width=pct+"%";
+ document.getElementById("progressText").textContent=n+" of 4 missions completed";
+
+ document.getElementById("missions").innerHTML=tasks.map((t,i)=>
+ `<div class="task">
+ <input type="checkbox" data-task="${i}" ${r.missions[i]?"checked":""}>
+ <label class="${r.missions[i]?"done":""}">${t}</label>
+ </div>`).join("");
+
+ document.querySelectorAll("[data-task]").forEach(el=>el.onchange=()=>{
+  current().missions[+el.dataset.task]=el.checked;
+  save();
+ });
+
  document.getElementById("fitness").innerHTML=exercises.map((t,i)=>
+ `<div class="task">
+ <input type="checkbox" data-fit="${i}" ${r.fitness[i]?"checked":""}>
+ <label>${t}</label>
+ </div>`).join("");
+
+ document.querySelectorAll("[data-fit]").forEach(el=>el.onchange=()=>{
+  current().fitness[+el.dataset.fit]=el.checked;
+  save();
+ });
+
+ let total=Object.values(records).reduce((a,b)=>a+count(b),0);
+ document.getElementById("total").textContent=total;
+ document.getElementById("streak").textContent=streak();
+
+ renderGoals();
+ renderReports();
+}
  `<div class="task"><input type="checkbox" data-fit="${i}" ${r.fitness[i]?"checked":""}><label>${t}</label></div>`).join("");
  document.querySelectorAll("[data-fit]").forEach(el=>el.onchange=()=>{
   current().fitness[+el.dataset.fit]=el.checked;save();
